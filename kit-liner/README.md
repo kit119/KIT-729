@@ -1,4 +1,4 @@
-# KIT-Liner (Kuthodaw Inscription 1-Liner & Book Page Generator)
+# KIT-Liner (Kuthodaw Inscription Tipitaka-Liner & Book Page Generator)
 
 Part of **[KIT-729](https://github.com/kit119/KIT-729)** — a digital preservation workflow for the 729 marble slab inscriptions of the Kuthodaw Pagoda (Fifth Buddhist Council Tipiṭaka, Mandalay).
 
