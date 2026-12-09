@@ -17,7 +17,8 @@ Part of **[KIT-729](https://github.com/kit119/KIT-729)** — a digital preservat
 ## Files in This Folder (`kit-liner/`)
 
 * `kit-liner.py` — Main Python script for slab splitting, frame removal, deskewing, DP seam line segmentation, book-page rendering, CSV indexing, and optional OCR.
-* `001-A-01.tif` — Sample Kuthodaw inscription slab image (Clean Retouched Image).
+* `001-A-01.JPG` — Original Kuthodaw inscription slab image.
+* `001-A-01.tif` — Clean Retouched Image for use in this sample.
 * `001-A-01_slab1_debug_seams.png` — Debug overlay showing detected line seams and line numbering (`L001`, `L002`, ...).
 * `page_001.png` .. `page_004.png` — Sample book-style pages reconstructed from segmented lines.
 * `lines_index.csv` — Index mapping `slab`, `page`, `line_in_page`, and `line_no`.
@@ -28,7 +29,7 @@ Part of **[KIT-729](https://github.com/kit119/KIT-729)** — a digital preservat
 ## Requirements
 
 * **Python packages:** `numpy`, `opencv-python`, `scipy`, `Pillow`
-* **Optional (for `--ocr`):** [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) installed and available in `PATH` (with Burmese/Myanmar language or script data such as `script/Myanmar` or `mya`).
+* **Optional (for engine `--ocr`):** [Tesseract-OCR](https://github.com/tesseract-ocr/tesseract) installed and available in `PATH` (with Burmese/Myanmar language or script data such as `script/Myanmar` or `mya` or your.traineddata).
 
 ---
 
@@ -48,7 +49,7 @@ $ python kit-liner.py slabs.zip --outdir out --ocr --zip-out
 
 ### 2. OCR Limitations
 
-* **Pali vs. Modern Burmese models:** Standard Tesseract models (`mya` or `script/Myanmar`) are trained primarily on modern Burmese rather than **Pali in Burmese script** with dense stacked consonants and stone-inscription orthography, which often causes vowel/consonant drift or misread syllables.
+* **Pali vs. Modern Burmese models:** Standard Tesseract models (`mya` or `script/Myanmar`) are trained primarily on modern Burmese books rather than **Pali in Burmese script** with dense stacked consonants and stone-inscription orthography, which often causes vowel/consonant drift or misread syllables.
 * **Weathered stone & dense line packing:** Chipped marble, surface pitting, hairline cracks, and tightly packed upper/lower diacritics can distort character shapes even after seam line splitting.
 * **Non-text & decorative artifacts:** Residual arch motifs, border fragments, or line-edge noise can produce stray characters or symbols at the start/end of a line.
-* **Built as a reading aid, not ground truth:** `--ocr` is best treated as a rough draft or search/review aid for Pali/Burmese readers and Sayadaws (or a starting point for post-correction and model fine-tuning), rather than a standalone 100% accurate transcription.
+* **Built as a reading aid, not ground truth:** `--ocr` is best treated as a rough draft or search/review aid for Pali/Burmese readers and Sayadaws (or a starting point for human post-correction and model fine-tuning), rather than a standalone 100% accurate transcription.
